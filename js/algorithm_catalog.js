@@ -1,6 +1,7 @@
 /* ============================= ALGORITHM CATALOG ============================= */
 import { framesKadane, framesPrefixSum, framesSlidingWindow, framesTwoPointer, parseValAtPos } from './array_algorithms.js';
 import { framesBFS, framesDFS, framesDijkstra, framesKruskal } from './graph_algorithms.js';
+import { framesKnapsack } from './dp_algorithms.js';
 import { framesHashTable, parseHashOpsString } from './hash_table_algorithms.js';
 import { framesLLCycleDetect, framesLLDelete, framesLLInsert, framesLLReverse } from './linked_list_algorithms.js';
 import { framesCircularQueue, framesQueueFIFO, parseOpsString } from './queue_algorithms.js';
@@ -10,6 +11,16 @@ import { framesBalancedParens, framesNextGreaterElement } from './stack_algorith
 import { framesAVLInsert, framesBSTBuild, framesBSTDelete, framesBSTSearch, framesTraversal } from './tree_algorithms.js';
 
 const CATALOG = {
+  dp_knapsack:{ name:"Dynamic Programming — 0/1 Knapsack", cat:"Dynamic Programming", renderMode:"dp", needsText:true, textLabel:"Items weight:value; capacity:", textDefault:"2:3,3:4,4:5;5", textButtonLabel:"Build Table", frames:(arr,input)=>framesKnapsack(arr,input),
+    explain:"The 0/1 Knapsack problem chooses a subset of items whose total weight does not exceed the capacity while maximizing total value. Dynamic programming builds a table where dp[i][w] is the best value achievable using the first i items and capacity w. For each item, it compares excluding the item with including it once, when it fits.",
+    pseudo:`dp = table of (n + 1) rows and (capacity + 1) columns, filled with 0
+for i from 1 to n:
+  weight, value = items[i - 1]
+  for w from 0 to capacity:
+    if weight > w: dp[i][w] = dp[i - 1][w]
+    else: dp[i][w] = max(dp[i - 1][w], value + dp[i - 1][w - weight])
+return dp[n][capacity]`,
+    complexity:{best:"O(n × capacity)",avg:"O(n × capacity)",worst:"O(n × capacity)",space:"O(n × capacity)",stable:"—"}},
   array_two_pointer:{ name:"Two-Pointer Technique", cat:"Arrays", needsTarget:true, targetLabel:"Pair sum target:", targetButtonLabel:"Find Pair",
     frames:(arr,target)=>framesTwoPointer(arr,target),
     explain:"Uses two indices moving toward each other from opposite ends of a sorted array. If the sum at the two pointers is too small, move the left pointer right to increase it; if too large, move the right pointer left to decrease it. This finds a target pair in linear time without nested loops, since each step eliminates at least one candidate.",
@@ -476,7 +487,7 @@ const SIDEBAR_STRUCTURE = [
   {cat:"Hash Tables", items:["hash_chaining"], open:true},
   {cat:"Trees", items:["bst_build","bst_search","bst_delete","traverse_inorder","traverse_preorder","traverse_postorder","traverse_levelorder","avl_insert"], open:true},
   {cat:"Graphs", items:["bfs","dfs","dijkstra","kruskal"], open:true},
-  {cat:"Dynamic Programming", items:[], soon:true},
+  {cat:"Dynamic Programming", items:["dp_knapsack"], open:true},
   {cat:"Greedy", items:[], soon:true},
   {cat:"Recursion", items:[], soon:true},
   {cat:"Backtracking", items:[], soon:true},
